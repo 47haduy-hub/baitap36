@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập 35 - Form đăng ký</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Đăng ký tài khoản</h1>
+    <form id="register-form" novalidate>
+      <div class="field">
+        <label for="name">Tên</label>
+        <input id="name" type="text" maxlength="50" autocomplete="name">
+        <small class="error" id="name-error"></small>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" maxlength="100" autocomplete="email">
+        <small class="error" id="email-error"></small>
+      </div>
+
+      <div class="field">
+        <label for="password">Mật khẩu</label>
+        <input id="password" type="password" maxlength="64" autocomplete="new-password">
+        <small class="hint">Ít nhất 8 ký tự, gồm chữ hoa, chữ thường và số.</small>
+        <small class="error" id="password-error"></small>
+      </div>
+
+      <div class="field check">
+        <label><input id="terms" type="checkbox"> Tôi đồng ý với điều khoản</label>
+        <small class="error" id="terms-error"></small>
+      </div>
+
+      <button type="submit">Đăng ký</button>
+      <p id="success" role="status"></p>
+    </form>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 15px;
+}
+
+.khung {
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  border: 6px solid #1d2433;
+  border-radius: 20px;
+  padding: 30px 25px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.khung h1 { margin: 0; color: #1d2433; }
+.phu-de { margin: 6px 0 0; color: #666; }
+
+/* ===== Số đồng hồ MM:SS ===== */
+#dong-ho {
+  font-size: 88px;
+  font-weight: bold;
+  font-family: "Courier New", monospace;
+  color: #0b5cad;
+  margin: 15px 0;
+  transition: color 0.3s;
+}
+
+/* ===== Thanh tiến trình ===== */
+.thanh {
+  height: 12px;
+  background: #e3e8f2;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+#tien-trinh {
+  height: 100%;
+  width: 100%;
+  background: #1abc9c;
+  transition: width 0.3s linear, background 0.3s;
+}
+
+/* ===== Nút ===== */
+.nut { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+button {
+  font-size: 17px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background: #0b5cad;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #084a8c; }
+button:disabled { background: #b8c2d6; cursor: not-allowed; }
+
+.trang-thai { margin: 20px 0 0; font-size: 14px; color: #666; }
+
+/* ===== Animation khi thời gian còn dưới 1 phút ===== */
+.canh-bao #dong-ho {
+  color: #e74c3c;
+  animation: nhap-nhay 1s infinite;
+}
+.canh-bao #tien-trinh { background: #e74c3c; }
+
+@keyframes nhap-nhay {
+  0%, 100% { transform: scale(1);    opacity: 1; }
+  50%      { transform: scale(1.12); opacity: 0.55; }
+}
+
+/* ===== Modal hết giờ ===== */
+.phu {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.phu[hidden] { display: none; }
+.hop {
+  background: white;
+  padding: 30px 45px;
+  border-radius: 16px;
+  text-align: center;
+  max-width: 90%;
+  animation: hien 0.3s;
+}
+.hop h2 { margin-top: 0; color: #e74c3c; }
+
+@keyframes hien {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+@media (max-width: 420px) {
+  #dong-ho { font-size: 64px; }
+}

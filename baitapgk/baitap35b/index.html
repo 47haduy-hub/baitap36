@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài tập 35b - Đồng hồ đếm ngược</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="khung">
+    <h1>Đồng hồ đếm ngược</h1>
+    <p class="phu-de">Thời gian còn lại (MM:SS)</p>
+
+    <!-- Hiển thị thời gian còn lại dạng MM:SS -->
+    <div id="dong-ho" role="timer">10:00</div>
+
+    <!-- Thanh tiến trình -->
+    <div class="thanh"><div id="tien-trinh"></div></div>
+
+    <div class="nut">
+      <button id="nut-bat-dau" type="button">Bắt đầu</button>
+      <button id="nut-tam-dung" type="button">Tạm dừng</button>
+      <button id="nut-dat-lai" type="button">Đặt lại</button>
+    </div>
+
+    <!-- Trạng thái đồng bộ với giờ máy chủ -->
+    <p id="trang-thai-gio" class="trang-thai">Đang kiểm tra giờ máy chủ...</p>
+  </main>
+
+  <!-- Modal thông báo hết giờ -->
+  <div id="modal" class="phu" hidden>
+    <div class="hop" role="alertdialog" aria-labelledby="tieu-de-modal">
+      <h2 id="tieu-de-modal">⏰ Hết giờ!</h2>
+      <p>Thời gian đếm ngược đã kết thúc.</p>
+      <button id="nut-dong-modal" type="button">Đóng</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

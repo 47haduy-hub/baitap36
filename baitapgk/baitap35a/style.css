@@ -1,0 +1,113 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px 10px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+  color: white;
+}
+
+h1 { margin: 0 0 15px; }
+
+/* ===== Thanh thông tin ===== */
+.thongtin {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+button {
+  font-size: 18px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 25px;
+  background: #f6d365;
+  color: #1d2433;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #fda085; }
+
+/* ===== Lưới thẻ bài: Grid 4 x 4 = 16 ô ===== */
+.luoi {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* ===== Thẻ bài + hiệu ứng 3D Flip ===== */
+.the {
+  aspect-ratio: 1 / 1;
+  perspective: 700px;            /* tạo chiều sâu 3D */
+  background: none;
+  border: none;
+  padding: 0;
+  border-radius: 12px;
+}
+
+.the-trong {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;  /* giữ 2 mặt trong không gian 3D */
+  transition: transform 0.5s;
+}
+
+/* Khi thẻ được lật: xoay 180 độ quanh trục Y */
+.the.lat .the-trong { transform: rotateY(180deg); }
+
+.mat {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  backface-visibility: hidden;   /* ẩn mặt sau khi xoay */
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.mat-truoc {                      /* mặt úp */
+  background: #1d2433;
+  color: #f6d365;
+  font-size: 34px;
+}
+
+.mat-sau {                        /* mặt lật ra: hiện biểu tượng */
+  background: white;
+  font-size: 44px;
+  transform: rotateY(180deg);
+}
+
+/* Cặp đã ghép đúng */
+.the.dung .mat-sau { background: #c8f7c5; }
+
+/* ===== Bảng chúc mừng ===== */
+.phu {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.phu[hidden] { display: none; }
+
+.hop-chuc-mung {
+  background: white;
+  color: #1d2433;
+  padding: 30px 40px;
+  border-radius: 16px;
+  max-width: 90%;
+}
+.hop-chuc-mung h2 { margin-top: 0; }

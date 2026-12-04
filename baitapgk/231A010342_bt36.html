@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bài 36 - Mini game</title>
+<style>
+  body { font-family: Arial; text-align: center; }
+  #game-container {
+    position: relative; overflow: hidden;
+    width: 500px; height: 400px; margin: 10px auto;
+    border: 3px solid #333; border-radius: 12px; background: #e8f6ff;
+  }
+  #basket {
+    position: absolute; bottom: 0; left: 210px;
+    width: 80px; height: 20px; background: saddlebrown;
+  }
+  #apple {
+    position: absolute; top: 0; left: 100px;
+    width: 30px; height: 30px; background: red; border-radius: 50%;
+  }
+  #over {
+    position: absolute; top: 160px; width: 100%;
+    font-size: 36px; color: darkred; display: none;
+  }
+</style>
+</head>
+<body>
+  <h2>Bắt táo</h2>
+  <p>Điểm: <span id="score">0</span> | Mạng: <span id="lives">3</span></p>
+  <div id="game-container">
+    <div id="apple"></div>
+    <div id="basket"></div>
+    <div id="over">Game Over</div>
+  </div>
+  <button id="start">Bắt đầu</button>
+
+<script>
+var basket = document.getElementById("basket");
+var apple = document.getElementById("apple");
+var scoreEl = document.getElementById("score");
+var livesEl = document.getElementById("lives");
+var over = document.getElementById("over");
+
+var score, lives, speed, timer;
+var basketLeft = 210, appleLeft = 100, appleTop = 0;
+
+function resetApple() {
+  appleLeft = Math.floor(Math.random() * 470); // 500 - 30
+  appleTop = 0;
+}
+
+function update() {
+  appleTop += speed;
+
+  // Va chạm: táo chạm giỏ (giỏ cao 20px, đỉnh giỏ ở top = 380)
+  var chamGio = appleTop + 30 >= 380 &&
+                appleLeft + 30 > basketLeft &&
+                appleLeft < basketLeft + 80;
+  if (chamGio) {
+    score++;
+    speed += 0.3;
+    scoreEl.textContent = score;
+    resetApple();
+  } else if (appleTop + 30 >= 400) { // chạm đáy, không hứng được
+    lives--;
+    livesEl.textContent = lives;
+    resetApple();
+    if (lives <= 0) {
+      clearInterval(timer);
+      over.style.display = "block";
+    }
+  }
+  apple.style.top = appleTop + "px";
+  apple.style.left = appleLeft + "px";
+}
+
+function startGame() {
+  clearInterval(timer);
+  score = 0; lives = 3; speed = 2;
+  scoreEl.textContent = score;
+  livesEl.textContent = lives;
+  over.style.display = "none";
+  resetApple();
+  timer = setInterval(update, 20);
+}
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "ArrowLeft" && basketLeft > 0) basketLeft -= 20;
+  if (e.key === "ArrowRight" && basketLeft < 420) basketLeft += 20; // 500 - 80
+  basket.style.left = basketLeft + "px";
+});
+
+document.getElementById("start").onclick = startGame;
+</script>
+</body>
+</html>

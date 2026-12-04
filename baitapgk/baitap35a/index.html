@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài tập 35a - Game lật thẻ tìm cặp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Game lật thẻ tìm cặp</h1>
+
+  <!-- Thanh thông tin: số lượt lật và nút Chơi lại -->
+  <div class="thongtin">
+    <span>Số lượt lật: <strong id="so-luot">0</strong></span>
+    <button id="nut-choi-lai" type="button">Chơi lại</button>
+  </div>
+
+  <!-- Lưới 16 thẻ bài (JavaScript tạo vào đây) -->
+  <main id="bang-game" class="luoi"></main>
+
+  <!-- Bảng chúc mừng chiến thắng -->
+  <div id="chien-thang" class="phu" hidden>
+    <div class="hop-chuc-mung">
+      <h2>🎉 Chúc mừng bạn đã chiến thắng!</h2>
+      <p>Bạn hoàn thành với <strong id="luot-cuoi">0</strong> lượt lật.</p>
+      <button id="nut-choi-lai-2" type="button">Chơi lại</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
